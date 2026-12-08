@@ -1,0 +1,9 @@
+project_id = "loja-cosmeticos"
+
+# Configuração das funções. O webhook precisa ficar sem verificação de JWT,
+# porque quem chama é o Mercado Pago (a segurança é feita pela assinatura x-signature).
+[functions.webhook-mercadopago]
+verify_jwt = false
+
+[functions.criar-pedido]
+verify_jwt = true

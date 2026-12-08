@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-creme: #FBF7F4;
+  --color-papel: #FFFFFF;
+  --color-tinta: #2A1E24;
+  --color-suave: #6E5F66;
+  --color-linha: #EADFE2;
+  --color-rosa: #F3E6EA;
+  --color-baga: #8E3B5A;
+  --color-baga-escura: #6F2A44;
+  --color-ok: #2F7A55;
+  --color-alerta: #B4532A;
+}
+
+html, body { background: var(--color-creme); color: var(--color-tinta); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.btn-primario { @apply btn bg-baga text-white hover:bg-baga-escura; }
+.btn-secundario { @apply btn border border-linha bg-papel text-tinta hover:border-baga; }
+.btn-perigo { @apply btn border border-alerta/40 text-alerta hover:bg-alerta/10; }
+
+.campo {
+  @apply w-full rounded-xl border border-linha bg-papel px-3.5 py-2.5 text-sm outline-none transition focus:border-baga focus:ring-2 focus:ring-baga/15;
+}
+.rotulo { @apply mb-1 block text-xs font-medium text-suave; }
+.cartao { @apply rounded-2xl border border-linha bg-papel; }
